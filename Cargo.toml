@@ -6,6 +6,10 @@ edition = "2024"
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+[[bin]]
+name = "voxelcraft"
+path = "src/main.rs"
+
 [dependencies]
 bevy = { version = "0.20", default-features = false, features = [
     "3d",
