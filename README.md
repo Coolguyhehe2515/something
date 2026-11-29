@@ -13,6 +13,7 @@ A mobile-first vanilla-plus voxel sandbox prototype built with Bevy 0.20 and Rus
 - Built-in screen-space reflections (SSR) in Ultra mode
 - Screen-space ambient occlusion in Ultra mode
 - Deferred rendering configuration required by Bevy SSR
+- Android GameActivity launcher and ARM64 APK workflow
 
 ## Graphics modes
 
@@ -27,30 +28,37 @@ Press **G** to switch between presets in the desktop prototype.
 
 SSR is a screen-space effect: it can only reflect geometry represented in the current camera view, and transparent materials are not a reliable SSR target. The sample water surface is intentionally opaque and glossy to demonstrate the deferred SSR path.
 
-## Android status
+## Build Android APK
 
-The Cargo manifest enables the Android GameActivity backend and ARM64 is the intended first Android target. This repository does **not** yet contain the Android Gradle launcher/wrapper, touch controls, or a signed APK. The project is not currently an installable Android game.
+The project includes an Android GameActivity launcher and a GitHub Actions workflow for ARM64 devices.
 
-Recommended Android build environment:
-- Rust stable
-- Android SDK and NDK
-- JDK 17
-- cargo-ndk
-- Bevy Android GameActivity launcher project
+1. Open the repository's **Actions** tab.
+2. Select **Android APK**.
+3. Select **Run workflow** on the main branch.
+4. Wait for the workflow to finish successfully.
+5. Open the run's **Artifacts** section and download **VoxelCraft-Android-ARM64**.
+
+The workflow builds an unsigned debug APK at:
+
+    android/app/build/outputs/apk/debug/app-debug.apk
+
+The APK targets ARM64 (arm64-v8a) and requires Android API 31 or newer. It is suitable for local testing, not Play Store release. A signed release build and additional device testing are still needed.
+
+The workflow also runs automatically when commits are pushed to main.
 
 ## Known limitations
 
 This is an early renderer foundation, not a complete survival game:
+
 - Current blocks are individual entities; chunk meshing and streaming are the next major performance task.
 - No player physics, touch joystick, mining, block placement, inventory, crafting, hunger, health, or world persistence yet.
+- The current Android build is ARM64 only.
 - SSR/deferred rendering availability and performance depend on the Android GPU, driver, and graphics backend. Keep Performance mode as the fallback.
-- No build or device test has been run by this initial commit.
+- The Android APK workflow has been added, but a successful CI build and physical-device test have not yet been confirmed.
 
 ## Run on desktop
 
-```bash
-cargo run
-```
+    cargo run
 
 ## Next milestones
 
@@ -58,5 +66,5 @@ cargo run
 2. Player controller, gravity, collision and touch look
 3. Mining, block placement and block selection
 4. Survival inventory, health, hunger and crafting
-5. World save/load and Android packaging
+5. World save/load and signed Android packaging
 6. Texture atlas, biome variety, foliage and water animation
