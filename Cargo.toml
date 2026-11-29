@@ -1,0 +1,27 @@
+[package]
+name = "voxelcraft"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+bevy = { version = "0.20", default-features = false, features = [
+    "3d",
+    "ui",
+    "android-game-activity",
+] }
+noise = "0.9"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
