@@ -82,10 +82,9 @@ fn setup_scene(
         ..default()
     });
     let water = materials.add(StandardMaterial {
-        base_color: Color::srgba(0.12, 0.42, 0.68, 0.82),
-        metallic: 0.18,
-        perceptual_roughness: 0.12,
-        alpha_mode: AlphaMode::Blend,
+        base_color: Color::srgb(0.12, 0.42, 0.68),
+        metallic: 0.45,
+        perceptual_roughness: 0.08,
         ..default()
     });
 
